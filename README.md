@@ -1,133 +1,85 @@
-# Traffic Congestion Prediction (MLOps)
+## 1. Data and Model Evaluation
 
-Predicts traffic congestion as **low**, **moderate**, or **high** using road and traffic conditions.
+**Dataset Preview** – Displays sample records from the traffic congestion dataset.
 
-**Tools:** Python, scikit-learn, MLflow, Prefect, FastAPI, Docker, GitHub Actions
+![Dataset Preview](outputs/a/dataset_preview.png.jpeg)
 
-## Input features
+**EDA Analysis** – Shows the exploratory data analysis and distribution of the dataset.
 
-`hour_of_day`, `day_type`, `rainfall_mm`, `vehicle_count`, `road_type`, `signal_wait_seconds`
+![EDA Analysis](outputs/a/eda_analysis.png.jpeg)
 
-## Results
+**Logistic Regression Confusion Matrix** – Shows the classification performance of Logistic Regression.
 
-| Metric | Result |
-|---|---:|
-| Accuracy | 0.708 |
-| Macro Precision | 0.661 |
-| Macro Recall | 0.650 |
-| Macro F1-score | 0.654 |
+![Logistic Regression](outputs/a/logistic_regression.png.jpeg)
 
-The best-performing model is selected using macro F1-score and saved as `models/best_model.pkl`.
+**Random Forest Confusion Matrix** – Shows the classification performance of Random Forest.
 
-## 1. Data and model evaluation
+![Random Forest](outputs/a/random_forest.png.jpeg)
 
-Dataset preview and class distribution:
+**Prediction Result** – Displays a sample traffic congestion prediction.
 
-![Dataset preview](outputs/a/dataset_preview.png)
+![Prediction Result](outputs/a/prediction_result.png.jpeg)
 
-![EDA analysis](outputs/a/eda_analysis.png)
 
-Model confusion matrices:
+## 2. MLflow Experiment Tracking
 
-![Logistic Regression confusion matrix](outputs/a/logistic_regression.png)
+**MLflow Dashboard** – Displays the tracked machine learning experiments.
 
-![Random Forest confusion matrix](outputs/a/random_forest.png)
+![MLflow Dashboard](outputs/b/mlflow_dashboard.png.jpeg)
 
-## 2. MLflow experiment tracking
+**Model Comparison** – Shows the tracked Logistic Regression and Random Forest experiments.
 
-MLflow dashboard:
+![MLflow Model Comparison](outputs/b/mlflow_logistic_randomforest.png)
 
-![MLflow dashboard](outputs/b/mlflow_dashboard.png)
+**Logistic Regression Results** – Displays the Logistic Regression experiment metrics.
 
-Logistic Regression and Random Forest experiment results:
+![Logistic Regression Metrics](outputs/b/mlflow_logisticregression.png)
 
-![MLflow Logistic Regression and Random Forest runs](outputs/b/mlflow_logistic_randomforest.png)
+**Random Forest Results** – Displays the Random Forest experiment metrics.
 
-![Logistic Regression metrics](outputs/b/mlflow_logistic_regression.png)
+![Random Forest Metrics](outputs/b/mlflow_random_forest.png)
 
-![Random Forest metrics](outputs/b/mlflow_random_forest.png)
 
-## 3. Prefect pipeline
+## 3. Prefect Pipeline Orchestration
 
-Prefect dashboard and workflow execution:
+**Prefect Dashboard** – Displays the Prefect workflow dashboard.
 
-![Prefect dashboard](outputs/c/prefect_dashboard.png)
+![Prefect Dashboard](outputs/c/prefect_dashboard.png.jpeg)
 
-![Prefect flow](outputs/c/prefect_flow.png)
+**Prefect Flow** – Shows the configured traffic congestion pipeline.
 
-![Prefect run](outputs/c/prefect_run.png)
+![Prefect Flow](outputs/c/prefect_flow.png)
 
-## 4. GitHub repository and CI/CD
+**Prefect Run** – Displays the execution status of the pipeline.
 
-GitHub Actions workflow and repository:
+![Prefect Run](outputs/c/prefect_run.png)
 
-![GitHub CI/CD workflow](outputs/d/ci-cd_workflow.png)
 
-![GitHub repository](outputs/d/github_code.png)
+## 4. GitHub Repository and CI/CD
 
-## 5. FastAPI and Docker deployment
+**GitHub Repository** – Displays the project files and repository structure.
 
-FastAPI application:
+![GitHub Repository](outputs/d/github_code.jpeg)
 
-![FastAPI Swagger UI](outputs/e/fastapi_swagger.png)
+**GitHub Actions** – Shows the CI/CD workflow execution.
 
-Prediction request and response:
+![GitHub Actions](outputs/d/ci-cd_workflow.jpeg)
 
-![FastAPI prediction](outputs/e/fastapi_swagger_pred.png)
 
-Docker image and running container:
+## 5. FastAPI and Docker Deployment
 
-![Docker image](outputs/e/docker_image.png)
+**FastAPI Swagger UI** – Displays the API documentation and available prediction endpoint.
 
-![Docker container](outputs/e/docker_container.png)
+![FastAPI Swagger UI](outputs/e/fastapi_swagger.png.jpeg)
 
-## How to run
+**Prediction Request and Response** – Shows a sample prediction request through the API.
 
-Install dependencies:
+![FastAPI Prediction](outputs/e/fastapi_swagger_pred.jpeg)
 
-```bash
-pip install -r requirements.txt
-```
+**Docker Image** – Displays the built Docker image.
 
-Train the models:
+![Docker Image](outputs/e/docker_image.jpeg)
 
-```bash
-python -m src.train
-```
+**Docker Container** – Shows the running application container.
 
-Run the API:
-
-```bash
-uvicorn app:app --reload
-```
-
-Build and run Docker:
-
-```bash
-docker build -t traffic-congestion-api .
-docker run -d -p 8000:8000 --name traffic-congestion-container traffic-congestion-api
-```
-
-Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) to test the `/predict` endpoint.
-
-## Project structure
-
-```text
-Traffic_Congestion_MLOps_Experiment/
-├── .github/workflows/
-├── data/
-├── outputs/
-│   ├── a/
-│   ├── b/
-│   ├── c/
-│   ├── d/
-│   └── e/
-├── models/
-├── src/
-├── tests/
-├── app.py
-├── Dockerfile
-├── MLOps_Experiment.ipynb
-├── requirements.txt
-└── README.md
-```
+![Docker Container](outputs/e/docker_container.jpeg)
